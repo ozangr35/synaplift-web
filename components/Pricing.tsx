@@ -3,15 +3,23 @@
 import { motion } from "framer-motion";
 import { Check, X } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import CurrencyToggle from "@/components/CurrencyToggle";
 import {
   BillingInterval,
+  CurrencyCode,
+  formatAmount,
   freeFeatures,
+  freePriceLabel,
   pricingCurrencyNote,
   pricingPlans,
   pricingSubscribeNote,
   pricingTrustNotes,
   proFeatures,
+  proPrices,
+  readStoredCurrency,
+  saveBadge,
+  storeCurrency,
 } from "@/lib/pricing";
 import { motionInView } from "@/lib/motion";
 
@@ -22,8 +30,24 @@ type PricingProps = {
 
 export default function Pricing({ embedded = false }: PricingProps) {
   const [interval, setInterval] = useState<BillingInterval>("yearly");
+  const [currency, setCurrency] = useState<CurrencyCode>("EUR");
   const pro = pricingPlans.pro;
-  const price = interval === "yearly" ? pro.yearly : pro.monthly;
+  const prices = proPrices[currency];
+  const price = interval === "yearly" ? prices.yearly : prices.monthly;
+  const priceLabel = formatAmount(price.amount, currency);
+  const monthlyLabel = formatAmount(prices.monthly.amount, currency);
+  const yearlyLabel = formatAmount(prices.yearly.amount, currency);
+  const badge = saveBadge(prices.monthly.amount, prices.yearly.amount);
+
+  useEffect(() => {
+    const stored = readStoredCurrency();
+    if (stored) setCurrency(stored);
+  }, []);
+
+  const chooseCurrency = (next: CurrencyCode) => {
+    setCurrency(next);
+    storeCurrency(next);
+  };
 
   return (
     <section
@@ -50,8 +74,9 @@ export default function Pricing({ embedded = false }: PricingProps) {
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-gray-400">
             Workout logging, templates and history are free, with 1 lifetime AI
-            Coach message. SynapLift Pro is €8.99 per month or €69.99 per year,
-            and unlocks Unlimited AI Coach, with Scan AI included.
+            Coach message. SynapLift Pro is {monthlyLabel} per month or{" "}
+            {yearlyLabel} per year, and unlocks Unlimited AI Coach, with Scan AI
+            included.
           </p>
         </motion.div>
 
@@ -59,6 +84,7 @@ export default function Pricing({ embedded = false }: PricingProps) {
           {...motionInView.card(0.05)}
           className="mx-auto mb-10 flex w-full max-w-md flex-col items-center gap-3"
         >
+          <CurrencyToggle value={currency} onChange={chooseCurrency} />
           <div
             role="tablist"
             aria-label="Billing interval"
@@ -90,7 +116,7 @@ export default function Pricing({ embedded = false }: PricingProps) {
             >
               <span className="block sm:inline">Yearly</span>
               <span className="mt-0.5 block text-[10px] font-black uppercase tracking-wide text-neon-green sm:mt-0 sm:ml-1.5 sm:inline">
-                {pro.yearly.badge}
+                {badge}
               </span>
             </button>
           </div>
@@ -107,7 +133,7 @@ export default function Pricing({ embedded = false }: PricingProps) {
             </p>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="text-4xl font-black text-white">
-                {pricingPlans.free.priceLabel}
+                {freePriceLabel(currency)}
               </span>
               <span className="text-sm text-gray-500">
                 / {pricingPlans.free.periodLabel}
@@ -142,14 +168,14 @@ export default function Pricing({ embedded = false }: PricingProps) {
             {interval === "yearly" ? (
               <div className="mb-3 flex flex-wrap items-center gap-2 lg:absolute lg:top-4 lg:right-4 lg:mb-0">
                 <span className="inline-flex items-center rounded-full bg-neon-green/15 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-neon-green ring-1 ring-neon-green/30">
-                  {pro.yearly.badge}
+                  {badge}
                 </span>
               </div>
             ) : null}
             <p className="text-sm font-bold text-neon-green">{pro.name}</p>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="text-4xl font-black text-white">
-                {price.label}
+                {priceLabel}
               </span>
               <span className="text-sm text-gray-400">/{price.period}</span>
             </div>
@@ -172,7 +198,7 @@ export default function Pricing({ embedded = false }: PricingProps) {
         </div>
 
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-gray-500">
-          {pricingCurrencyNote}
+          {pricingCurrencyNote(currency)}
         </p>
 
         {/* Feature comparison table */}
