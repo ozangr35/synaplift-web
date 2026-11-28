@@ -1,6 +1,7 @@
 /**
  * SynapLift Pro plan copy and prices.
  * Product ids match the app entitlement `pro`.
+ * EUR is the default. USD matches Apple's US storefront.
  */
 export const storeProductIds = {
   monthly: "myon_pro_monthly",
@@ -10,12 +11,17 @@ export const storeProductIds = {
 
 export type BillingInterval = "monthly" | "yearly";
 
+export type CurrencyCode = "EUR" | "USD";
+
+export const currencyOrder = ["EUR", "USD"] as const satisfies readonly CurrencyCode[];
+
+export const currencyStorageKey = "synaplift-currency";
+
 export const pricingPlans = {
   free: {
     id: "free",
     name: "Free",
     tagline: "Everything you need to log and progress",
-    priceLabel: "€0",
     periodLabel: "Free forever",
     cta: "Coming soon",
     highlighted: false,
@@ -24,22 +30,29 @@ export const pricingPlans = {
     id: "pro",
     name: "SynapLift Pro",
     tagline: "Unlimited AI Coach · Scan AI included",
-    monthly: {
-      amount: 8.99,
-      label: "€8.99",
-      period: "month",
-    },
-    yearly: {
-      amount: 69.99,
-      label: "€69.99",
-      period: "year",
-      savingsPercent: 35,
-      badge: "Save 35%",
-    },
     cta: "Get SynapLift Pro",
     highlighted: true,
   },
 } as const;
+
+type IntervalPrice = {
+  amount: number;
+  period: "month" | "year";
+};
+
+export const proPrices: Record<
+  CurrencyCode,
+  { monthly: IntervalPrice; yearly: IntervalPrice }
+> = {
+  EUR: {
+    monthly: { amount: 8.99, period: "month" },
+    yearly: { amount: 69.99, period: "year" },
+  },
+  USD: {
+    monthly: { amount: 7.99, period: "month" },
+    yearly: { amount: 59.99, period: "year" },
+  },
+};
 
 export const freeFeatures = [
   "Unlimited workout logging",
@@ -61,9 +74,69 @@ export const pricingTrustNotes = [
   "Deleting your account does not cancel billing",
 ] as const;
 
-/** Shown once under the pricing cards. Edit here if Design changes the wording. */
-export const pricingCurrencyNote =
-  "Prices in EUR. The App Store shows the price in your local currency.";
+/** Kept on every currency. The App Store bills in the shopper's local currency. */
+export const appStoreLocalCurrencyLine =
+  "The App Store shows the price in your local currency.";
 
 export const pricingSubscribeNote =
   "Subscribe in the app once it's on the App Store.";
+
+export function isCurrencyCode(value: string | null): value is CurrencyCode {
+  return value === "EUR" || value === "USD";
+}
+
+export function currencySymbol(currency: CurrencyCode): string {
+  switch (currency) {
+    case "EUR":
+      return "€";
+    case "USD":
+      return "$";
+    default: {
+      const exhaustive: never = currency;
+      return exhaustive;
+    }
+  }
+}
+
+export function formatAmount(amount: number, currency: CurrencyCode): string {
+  return `${currencySymbol(currency)}${amount.toFixed(2)}`;
+}
+
+export function freePriceLabel(currency: CurrencyCode): string {
+  return `${currencySymbol(currency)}0`;
+}
+
+/** Whole-percent savings of the yearly price versus twelve monthly payments. */
+export function yearlySavingsPercent(monthly: number, yearly: number): number {
+  const fullYearCents = Math.round(monthly * 100) * 12;
+  const yearlyCents = Math.round(yearly * 100);
+  if (fullYearCents <= 0) return 0;
+  return Math.round(((fullYearCents - yearlyCents) / fullYearCents) * 100);
+}
+
+export function saveBadge(monthly: number, yearly: number): string {
+  return `Save ${yearlySavingsPercent(monthly, yearly)}%`;
+}
+
+export function pricingCurrencyNote(currency: CurrencyCode): string {
+  return `Prices in ${currency}. ${appStoreLocalCurrencyLine}`;
+}
+
+export function readStoredCurrency(): CurrencyCode | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const stored = window.localStorage.getItem(currencyStorageKey);
+    return isCurrencyCode(stored) ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+export function storeCurrency(currency: CurrencyCode): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(currencyStorageKey, currency);
+  } catch {
+    // Storage can be blocked. The in-page choice still applies.
+  }
+}
