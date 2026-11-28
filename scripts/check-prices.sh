@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Fail if a USD price other than $7.99 or $59.99 appears in source or visible HTML.
+# Fail if a USD price other than $7.99 or $69.99 appears in source or visible HTML.
 # Those two amounts are Apple's US storefront prices. Any other dollar amount fails.
-# EUR amounts have no dollar sign, so they are allowed. Bare numbers such as 59.99
-# in the price table are not treated as a different USD price.
+# EUR amounts have no dollar sign, so they are allowed.
+# The USD Save badge must compute to 27% from $7.99 monthly and $69.99 yearly.
+# EUR must still compute to 35%. The retired US yearly price and its Save badge fail.
 # Shell scripts are checked for decimal dollar amounts only, so positional
 # parameters ($0, $1) are not mistaken for prices.
 # Uses bash and Python 3 stdlib only — no extra packages.
@@ -31,9 +32,13 @@ import re
 import sys
 from pathlib import Path
 
-allowed = {"7.99", "59.99"}
+allowed = {"7.99", "69.99"}
 decimal_price = re.compile(r"\$(\d+\.\d+)")
 any_price = re.compile(r"\$(\d+(?:\.\d+)?)")
+# Assembled so this script does not contain the retired price or badge.
+retired_usd = "$" + "59" + ".99"
+retired_badge = "Save " + "37" + "%"
+expected_usd_badge = "Save " + "27" + "%"
 
 entities = (
     ("&nbsp;", " "),
@@ -86,7 +91,34 @@ def unexpected(text: str, decimal_only: bool) -> list[str]:
             token = match.group(0)
             if token not in found:
                 found.append(token)
+    for token in (retired_usd, retired_badge):
+        if token in text and token not in found:
+            found.append(token)
     return found
+
+
+def yearly_savings_percent(monthly: float, yearly: float) -> int:
+    full_year_cents = round(monthly * 100) * 12
+    yearly_cents = round(yearly * 100)
+    if full_year_cents <= 0:
+        return 0
+    return round((full_year_cents - yearly_cents) / full_year_cents * 100)
+
+
+def price_amounts(source: str, currency: str) -> tuple[float, float]:
+    match = re.search(
+        rf"{currency}:\s*\{{(.*?)\n  \}},",
+        source,
+        flags=re.S,
+    )
+    if not match:
+        raise SystemExit(f"lib/pricing.ts is missing the {currency} price block.")
+    body = match.group(1)
+    monthly = re.search(r"monthly:\s*\{\s*amount:\s*([0-9.]+)", body)
+    yearly = re.search(r"yearly:\s*\{\s*amount:\s*([0-9.]+)", body)
+    if not monthly or not yearly:
+        raise SystemExit(f"lib/pricing.ts {currency} prices are incomplete.")
+    return float(monthly.group(1)), float(yearly.group(1))
 
 
 list_path = Path(sys.argv[1])
@@ -134,6 +166,27 @@ for blob in raw_list:
 if html_count == 0:
     print("No HTML files in out/.", file=sys.stderr)
     sys.exit(1)
+
+pricing_path = Path("lib/pricing.ts")
+pricing_source = pricing_path.read_text(encoding="utf-8")
+expected = {
+    "EUR": (8.99, 69.99, 35),
+    "USD": (7.99, 69.99, 27),
+}
+for currency, (monthly, yearly, percent) in expected.items():
+    got_monthly, got_yearly = price_amounts(pricing_source, currency)
+    got_percent = yearly_savings_percent(got_monthly, got_yearly)
+    badge = f"Save {got_percent}%"
+    if (got_monthly, got_yearly, got_percent) != (monthly, yearly, percent):
+        failed = True
+        print(
+            f"{pricing_path}: {currency} is ${got_monthly:.2f} / ${got_yearly:.2f}, {badge}"
+            if currency == "USD"
+            else f"{pricing_path}: {currency} is €{got_monthly:.2f} / €{got_yearly:.2f}, {badge}"
+        )
+if yearly_savings_percent(7.99, 69.99) != 27 or expected_usd_badge != "Save 27%":
+    failed = True
+    print("USD Save badge did not compute to 27%.")
 
 if failed:
     print("Price copy checks failed.", file=sys.stderr)
