@@ -50,7 +50,7 @@ export const proPrices: Record<
   },
   USD: {
     monthly: { amount: 7.99, period: "month" },
-    yearly: { amount: 59.99, period: "year" },
+    yearly: { amount: 69.99, period: "year" },
   },
 };
 
