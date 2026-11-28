@@ -17,7 +17,7 @@ export const pricingPlans = {
     tagline: "Everything you need to log and progress",
     priceLabel: "€0",
     periodLabel: "Free forever",
-    cta: "Get the app",
+    cta: "Coming soon",
     highlighted: false,
   },
   pro: {

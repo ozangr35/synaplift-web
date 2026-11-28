@@ -20,7 +20,7 @@ export default function DownloadPage() {
           Download
         </p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
-          Get SynapLift
+          Coming soon
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-gray-400">
           SynapLift isn&apos;t on the App Store yet. We&apos;ll put the link
