@@ -74,7 +74,7 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Image processing: When you upload a physique or workout photo, the image is sent over encrypted connections to Google's AI (via Google Cloud) only to produce your result.",
-            "Photos: Your photos aren't stored on our servers or used to train AI. Google may hold them for up to 55 days only to prevent abuse, and does not use them to train its models. Photos you attach in Coach stay on your device in your chat history until you clear it.",
+            "Photos: Your photos aren't stored on our servers. Google may hold them for up to 55 days only to prevent abuse. Photos you attach in Coach stay on your device in your chat history until you clear it.",
             "Scan results: Scan AI results are not stored. We keep only the date of your last scan.",
             "Personalization: Each AI Coach or Scan AI request also sends your profile data (age, height, weight, gender, and goals), your last 5 workouts, and recent conversation context to Google's AI so the answer fits you. We don't send your name.",
             "No biometric identification: SynapLift does not use your photos for facial recognition, biometric identity verification, or permanent user tracking.",
@@ -108,15 +108,12 @@ export default function PrivacyPage() {
         <p>We do not sell your personal data. We use trusted processors:</p>
         <LegalList
           items={[
-            "Google: secure sign-in, cloud storage, Google Cloud, and Google's AI for text and vision analysis. Our AI features run in Google Cloud in the United States, under Standard Contractual Clauses.",
+            "Google: secure sign-in, cloud storage, Google Cloud, and Google's AI for text and vision analysis. Our AI features run in Google Cloud in the United States.",
             "Our subscription partner: confirms whether you have SynapLift Pro (Apple handles payment).",
             "The Apple App Store: in-app purchases and subscriptions (we do not receive your full card details).",
           ]}
         />
-        <p>
-          Each processor is bound by contractual data-protection obligations.
-          Links to their policies are available on request.
-        </p>
+        <p>Links to their policies are available on request.</p>
       </LegalSection>
 
       <LegalSection title="6. Retention">
@@ -176,9 +173,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="10. International transfers">
         <p>
-          Our AI features run in Google Cloud in the United States. For transfers
-          outside the EEA, we rely on Standard Contractual Clauses as required by
-          GDPR.
+          Our AI features run in Google Cloud in the United States.
         </p>
       </LegalSection>
 
