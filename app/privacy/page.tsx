@@ -20,7 +20,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" lastUpdated="9 December 2026">
       <LegalSection title="1. Who we are">
         <p>
           <strong className="text-white">{companyName}</strong> (&quot;we&quot;, &quot;us&quot;)
@@ -47,10 +47,10 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Account data: email address (when provided by Apple or Google sign-in), display name, and sign-in identifiers. Sign-in is required before you can use the app (there is no guest mode), via Sign in with Apple or Google. SynapLift Pro is tied to your account.",
-            "Profile & fitness data: age, weight, height, goals, experience level, training preferences, and workout history (exercises, sets, reps, volume, personal records).",
-            "AI Coach data: text messages you send to the coach and optional photos you attach in chat.",
+            "Profile & fitness data: age, weight, height, gender, goals, experience level, training preferences, and workout history (exercises, sets, reps, volume, personal records).",
+            "AI Coach data: text messages you send to the coach and optional photos you attach in chat. Your Coach history is stored on your device, not on our servers.",
             "Subscription status: whether you have SynapLift Pro (billing is handled by Apple; we do not store your payment card details).",
-            "Technical data: app version, device type, and security signals to protect our services.",
+            "Technical data: app version and device type; your device's vendor identifier (IDFV) and IP address, which are sent to our subscription partner; app attestation checks that confirm requests come from the genuine SynapLift app; and usage and rate-limit records linked to your account, used to apply fair use and protect our services.",
           ]}
         />
         <p>
@@ -73,9 +73,12 @@ export default function PrivacyPage() {
         </p>
         <LegalList
           items={[
-            "Image processing: When you upload a physique or workout photo, the image is sent over encrypted connections to Google's AI (via Google Cloud) solely for real-time coaching or visual analysis.",
+            "Image processing: When you upload a physique or workout photo, the image is sent over encrypted connections to Google's AI (via Google Cloud) only to produce your result.",
+            "Photos: Your photos aren't stored on our servers or used to train AI. Google may hold them for up to 55 days only to prevent abuse, and does not use them to train its models. Photos you attach in Coach stay on your device in your chat history until you clear it.",
+            "Scan results: Scan AI results are not stored. We keep only the date of your last scan.",
+            "Personalization: Each AI Coach or Scan AI request also sends your profile data (age, height, weight, gender, and goals), your last 5 workouts, and recent conversation context to Google's AI so the answer fits you. We don't send your name.",
             "No biometric identification: SynapLift does not use your photos for facial recognition, biometric identity verification, or permanent user tracking.",
-            "Data retention & protection: Uploaded images are analyzed to generate your response and are not stored permanently on public-facing servers for advertising purposes. They are not sold to data brokers or used for targeted advertising.",
+            "No advertising use: Your photos and AI data are never sold to data brokers or used for advertising.",
             "User control: You can revoke camera or photo-library permissions at any time in your iPhone Settings. Without permission, you can still use text-based coaching where available.",
             "Age confirmation: The first time you open Scan AI, you confirm on the Scan AI consent screen that you are 18 or older. SynapLift does not guess age from photos. Use one adult per photo.",
           ]}
@@ -105,7 +108,7 @@ export default function PrivacyPage() {
         <p>We do not sell your personal data. We use trusted processors:</p>
         <LegalList
           items={[
-            "Google: secure sign-in, cloud storage, Google Cloud, and Google's AI for text/vision analysis (processing may occur in the EU or US per Google’s terms).",
+            "Google: secure sign-in, cloud storage, Google Cloud, and Google's AI for text and vision analysis. Our AI features run in Google Cloud in the United States, under Standard Contractual Clauses.",
             "Our subscription partner: confirms whether you have SynapLift Pro (Apple handles payment).",
             "The Apple App Store: in-app purchases and subscriptions (we do not receive your full card details).",
           ]}
@@ -120,8 +123,8 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Account & workout data: kept while your account is active. You may delete your account in Settings.",
-            "After account deletion: personal data is removed from active systems within a reasonable period; backups may persist for up to 90 days before automatic purge.",
-            "AI images: processed for the request; not retained for marketing or resale.",
+            "After account deletion: personal data is removed from active systems within a reasonable period; backups may persist for up to 180 days before automatic purge.",
+            "AI photos: not stored on our servers. Google may hold them for up to 55 days only to prevent abuse. Coach photos stay on your device until you clear your chat history.",
             "Support emails: up to 24 months unless a longer period is required by law.",
           ]}
         />
@@ -173,9 +176,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="10. International transfers">
         <p>
-          Some processors (e.g. Google) may process data in the United States or
-          other countries. We rely on appropriate safeguards such as Standard
-          Contractual Clauses where required by GDPR.
+          Our AI features run in Google Cloud in the United States. For transfers
+          outside the EEA, we rely on Standard Contractual Clauses as required by
+          GDPR.
         </p>
       </LegalSection>
 
