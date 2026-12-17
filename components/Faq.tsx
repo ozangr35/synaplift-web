@@ -8,7 +8,7 @@ import { motionInView } from "@/lib/motion";
 const faqs: { id?: string; q: string; a: string }[] = [
   {
     q: "How much does Pro cost?",
-    a: "€8.99 a month or €69.99 a year. The App Store shows the price in your local currency. Cancel anytime.",
+    a: "€8.99 a month or €99.99 a year. The App Store shows the price in your local currency. Cancel anytime.",
   },
   {
     q: "What's free?",

@@ -51,7 +51,7 @@ const sections = [
   {
     icon: BarChart3,
     title: "Business model",
-    body: "B2C subscription via the Apple App Store. Workouts and progress are free, with 1 lifetime AI Coach message. SynapLift Pro is €8.99 per month or €69.99 per year and includes Unlimited AI Coach and Scan AI.",
+    body: "B2C subscription via the Apple App Store. Workouts and progress are free, with 1 lifetime AI Coach message. SynapLift Pro is €8.99 per month or €99.99 per year and includes Unlimited AI Coach and Scan AI.",
   },
   {
     icon: Shield,

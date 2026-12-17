@@ -46,11 +46,11 @@ export const proPrices: Record<
 > = {
   EUR: {
     monthly: { amount: 8.99, period: "month" },
-    yearly: { amount: 69.99, period: "year" },
+    yearly: { amount: 99.99, period: "year" },
   },
   USD: {
     monthly: { amount: 7.99, period: "month" },
-    yearly: { amount: 69.99, period: "year" },
+    yearly: { amount: 89.99, period: "year" },
   },
 };
 
