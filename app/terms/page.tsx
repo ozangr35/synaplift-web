@@ -104,7 +104,7 @@ export default function TermsPage() {
       <LegalSection title="5. SynapLift Pro subscriptions">
         <LegalList
           items={[
-            "SynapLift Pro is €8.99 per month or €99.99 per year, billed through the Apple App Store.",
+            "SynapLift Pro is €8.99 per month or €96.99 per year, billed through the Apple App Store.",
             "Prices and renewal terms are shown at purchase and in your Apple subscription settings.",
             "Use Restore Purchases in the app if you reinstall or change devices.",
             "Deleting your SynapLift account does NOT cancel billing. Cancel in your Apple subscription settings.",

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Fail if a USD price other than $7.99 or $89.99 appears in source or visible HTML.
+# Fail if a USD price other than $7.99 or $85.99 appears in source or visible HTML.
 # Those two amounts are Apple's US storefront prices. Any other dollar amount fails.
 # EUR amounts have no dollar sign, so they are allowed.
-# The USD Save badge must compute to 6% from $7.99 monthly and $89.99 yearly.
-# EUR must compute to 7% from €8.99 monthly and €99.99 yearly.
+# The USD Save badge must compute to 10% from $7.99 monthly and $85.99 yearly.
+# EUR must compute to 10% from €8.99 monthly and €96.99 yearly.
 # Retired yearly prices and their Save badges fail.
 # Shell scripts are checked for decimal dollar amounts only, so positional
 # parameters ($0, $1) are not mistaken for prices.
@@ -33,7 +33,7 @@ import re
 import sys
 from pathlib import Path
 
-allowed = {"7.99", "89.99"}
+allowed = {"7.99", "85.99"}
 decimal_price = re.compile(r"\$(\d+\.\d+)")
 any_price = re.compile(r"\$(\d+(?:\.\d+)?)")
 # Assembled so this script does not contain the retired prices or badges.
@@ -41,11 +41,15 @@ retired_tokens = (
     "$" + "59" + ".99",
     "$" + "69" + ".99",
     "€" + "69" + ".99",
+    "$" + "89" + ".99",
+    "€" + "99" + ".99",
+    "Save " + "7" + "%",
+    "Save " + "6" + "%",
     "Save " + "37" + "%",
     "Save " + "35" + "%",
     "Save " + "27" + "%",
 )
-expected_usd_badge = "Save " + "6" + "%"
+expected_usd_badge = "Save " + "10" + "%"
 
 entities = (
     ("&nbsp;", " "),
@@ -177,8 +181,8 @@ if html_count == 0:
 pricing_path = Path("lib/pricing.ts")
 pricing_source = pricing_path.read_text(encoding="utf-8")
 expected = {
-    "EUR": (8.99, 99.99, 7),
-    "USD": (7.99, 89.99, 6),
+    "EUR": (8.99, 96.99, 10),
+    "USD": (7.99, 85.99, 10),
 }
 for currency, (monthly, yearly, percent) in expected.items():
     got_monthly, got_yearly = price_amounts(pricing_source, currency)
@@ -191,9 +195,9 @@ for currency, (monthly, yearly, percent) in expected.items():
             if currency == "USD"
             else f"{pricing_path}: {currency} is €{got_monthly:.2f} / €{got_yearly:.2f}, {badge}"
         )
-if yearly_savings_percent(7.99, 89.99) != 6 or expected_usd_badge != "Save 6%":
+if yearly_savings_percent(7.99, 85.99) != 10 or expected_usd_badge != "Save 10%":
     failed = True
-    print("USD Save badge did not compute to 6%.")
+    print("USD Save badge did not compute to 10%.")
 
 if failed:
     print("Price copy checks failed.", file=sys.stderr)
