@@ -180,7 +180,10 @@ export default function Pricing({ embedded = false }: PricingProps) {
               <span className="text-sm text-gray-400">/{price.period}</span>
             </div>
             <p className="mt-2 text-sm text-gray-400">{pro.tagline}</p>
-            <ul className="mt-6 flex-1 space-y-3">
+            <p className="mt-6 text-sm font-semibold text-white">
+              Everything in Free, plus:
+            </p>
+            <ul className="mt-3 flex-1 space-y-3">
               {proFeatures.map((feature) => (
                 <li
                   key={feature}
@@ -191,13 +194,21 @@ export default function Pricing({ embedded = false }: PricingProps) {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-center text-xs text-gray-500">
-              {pricingSubscribeNote}
-            </p>
+            <div className="mt-8">
+              <span
+                aria-disabled="true"
+                className="block cursor-default rounded-xl bg-gradient-to-r from-neon-blue to-neon-green py-3.5 text-center text-sm font-bold text-carbon opacity-80"
+              >
+                Coming soon
+              </span>
+              <p className="mt-3 text-center text-xs text-gray-400">
+                {pricingSubscribeNote}
+              </p>
+            </div>
           </motion.article>
         </div>
 
-        <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-gray-500">
+        <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-gray-400">
           {pricingCurrencyNote(currency)}
         </p>
 
@@ -247,7 +258,7 @@ export default function Pricing({ embedded = false }: PricingProps) {
           ))}
         </motion.div>
 
-        <ul className="mx-auto mt-8 flex max-w-2xl flex-col gap-2 text-center text-xs text-gray-600 sm:text-sm">
+        <ul className="mx-auto mt-8 flex max-w-2xl flex-col gap-2 text-center text-xs text-gray-500 sm:text-sm">
           {pricingTrustNotes.map((note) => (
             <li key={note}>{note}</li>
           ))}

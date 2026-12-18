@@ -29,6 +29,15 @@ const config: Config = {
         "neon-green": "0 0 40px -8px rgba(57, 255, 20, 0.3)",
         glass: "0 8px 32px rgba(0, 0, 0, 0.45)",
       },
+      opacity: {
+        2: "0.02",
+        3: "0.03",
+        4: "0.04",
+        6: "0.06",
+        7: "0.07",
+        8: "0.08",
+        12: "0.12",
+      },
       backgroundImage: {
         "grid-fade":
           "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",

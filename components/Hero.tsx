@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import PhoneMockup from "@/components/PhoneMockup";
 import { StoreBadgeRow } from "@/components/StoreBadge";
@@ -70,15 +70,31 @@ export default function Hero() {
               id="download"
               className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 md:items-start"
             >
-              <StoreBadgeRow className="text-sm font-semibold text-gray-400" />
-              <p className="text-xs text-gray-500">
+              <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+                <Link
+                  href="/how-it-works"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neon-blue to-neon-green px-6 text-sm font-bold text-carbon shadow-neon transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue"
+                >
+                  See how it works
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-bold text-white transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue"
+                >
+                  View pricing
+                </Link>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-2 text-sm text-gray-400 md:justify-start">
+                <StoreBadgeRow className="font-semibold text-gray-300" />
+                <span aria-hidden className="text-gray-600">·</span>
                 <Link
                   href="/faq#launch"
                   className="font-semibold text-neon-blue hover:underline"
                 >
                   When will it launch?
                 </Link>
-              </p>
+              </div>
             </motion.div>
 
             <motion.p
@@ -86,7 +102,7 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-5 text-xs text-gray-600 sm:mt-6"
+              className="mt-5 text-xs text-gray-500 sm:mt-6"
             >
               Free to start · Pro: Unlimited AI Coach · Scan AI included
             </motion.p>
@@ -97,9 +113,9 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mx-auto flex w-full min-w-0 justify-center md:justify-end"
+            className="mx-auto flex w-full min-w-0 justify-center"
           >
-            <div className="relative w-full max-w-[240px] sm:max-w-[260px] md:max-w-[220px] lg:max-w-[228px]">
+            <div className="relative w-full max-w-[240px] sm:max-w-[260px] md:max-w-[250px] lg:max-w-[290px]">
               <div
                 aria-hidden
                 className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-b from-neon-blue/20 via-transparent to-neon-green/15 blur-2xl"

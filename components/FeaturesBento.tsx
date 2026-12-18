@@ -146,7 +146,7 @@ export default function FeaturesBento({ embedded = false }: { embedded?: boolean
                   </ul>
                 </div>
 
-                <div className="relative mt-6 flex flex-1 flex-col justify-end border-t border-white/6 pt-5">
+                <div className="relative mt-6 flex flex-col justify-end border-t border-white/6 pt-5">
                   <div className="flex min-h-[300px] items-center justify-center sm:min-h-[320px]">
                     <PhoneMockup
                       src={feature.screenshot}
