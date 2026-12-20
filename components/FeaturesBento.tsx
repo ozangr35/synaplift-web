@@ -54,7 +54,7 @@ const features = [
       { icon: TrendingUp, text: "1RM & volume charts" },
     ],
     screenshot: assets.screenshots.featureProgress,
-    screenshotAlt: "SynapLift exercise history with personal records",
+    screenshotAlt: "SynapLift one-rep max progress chart",
   },
 ] as const;
 
