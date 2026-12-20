@@ -19,4 +19,4 @@ All static files live under `public/assets/` (branding, screenshots, badges). Pa
 
 ## Pages
 
-Home (features + pricing), Product, **Pricing**, FAQ, About, Contact, Privacy, Terms, Pitch.
+Home (features + pricing), Product, **Pricing**, FAQ, About, Contact, Privacy, Terms.
