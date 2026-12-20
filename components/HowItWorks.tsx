@@ -14,7 +14,7 @@ const flowScreens = [
   },
   {
     src: assets.screenshots.featureProgress,
-    alt: "SynapLift strength progress chart",
+    alt: "SynapLift exercise history with personal records",
     label: "Track PRs",
   },
   {

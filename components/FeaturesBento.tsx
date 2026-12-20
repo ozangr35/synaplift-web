@@ -40,7 +40,7 @@ const features = [
     accent: "green" as const,
     bullets: [{ icon: Camera, text: "Photo-based physique analysis" }],
     screenshot: assets.screenshots.featureScan,
-    screenshotAlt: "SynapLift Scan AI physique analysis results",
+    screenshotAlt: "SynapLift Scan AI summary and training suggestions",
   },
   {
     id: "tracking",
@@ -54,7 +54,7 @@ const features = [
       { icon: TrendingUp, text: "1RM & volume charts" },
     ],
     screenshot: assets.screenshots.featureProgress,
-    screenshotAlt: "SynapLift one-rep max progress chart",
+    screenshotAlt: "SynapLift exercise history with personal records",
   },
 ] as const;
 
