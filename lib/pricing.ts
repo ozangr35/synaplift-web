@@ -54,19 +54,29 @@ export const proPrices: Record<
   },
 };
 
-export const freeFeatures = [
-  "Unlimited workout logging",
-  "Custom templates & rest timers",
-  "PR & volume tracking",
-  "Progress analytics and charts",
-  "Coach reads your lift history",
-  "1 lifetime AI Coach message",
-] as const;
+export type PlanFeature = {
+  label: string;
+  free: boolean;
+  pro: boolean;
+  /** Short note shown under the label on the Free card. */
+  freeNote?: string;
+};
 
-export const proFeatures = [
-  "Unlimited AI Coach",
-  "Scan AI included",
-] as const;
+/** One list for both plan cards, so each card shows every row with ✓ or ✗. */
+export const planFeatures: readonly PlanFeature[] = [
+  { label: "Unlimited workout logging", free: true, pro: true },
+  { label: "Custom templates & rest timers", free: true, pro: true },
+  { label: "PR & volume tracking", free: true, pro: true },
+  { label: "Progress analytics and charts", free: true, pro: true },
+  { label: "Coach reads your lift history", free: true, pro: true },
+  {
+    label: "Unlimited AI Coach",
+    free: false,
+    pro: true,
+    freeNote: "1 lifetime message included",
+  },
+  { label: "Scan AI physique analysis", free: false, pro: true },
+];
 
 export const pricingTrustNotes = [
   "Cancel anytime in App Store subscription settings",

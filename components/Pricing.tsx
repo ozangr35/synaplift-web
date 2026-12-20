@@ -9,13 +9,13 @@ import {
   BillingInterval,
   CurrencyCode,
   formatAmount,
-  freeFeatures,
   freePriceLabel,
+  PlanFeature,
+  planFeatures,
   pricingCurrencyNote,
   pricingPlans,
   pricingSubscribeNote,
   pricingTrustNotes,
-  proFeatures,
   proPrices,
   readStoredCurrency,
   saveBadge,
@@ -142,17 +142,7 @@ export default function Pricing({ embedded = false }: PricingProps) {
             <p className="mt-2 text-sm text-gray-400">
               {pricingPlans.free.tagline}
             </p>
-            <ul className="mt-6 flex-1 space-y-3">
-              {freeFeatures.map((feature) => (
-                <li
-                  key={feature}
-                  className="flex items-start gap-2.5 text-sm text-gray-300"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-neon-blue" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
+            <PlanFeatureList plan="free" />
             <Link
               href="/download"
               className="mt-8 block rounded-xl border border-white/10 bg-carbon py-3.5 text-center text-sm font-bold text-white transition hover:border-neon-blue/40"
@@ -180,20 +170,7 @@ export default function Pricing({ embedded = false }: PricingProps) {
               <span className="text-sm text-gray-400">/{price.period}</span>
             </div>
             <p className="mt-2 text-sm text-gray-400">{pro.tagline}</p>
-            <p className="mt-6 text-sm font-semibold text-white">
-              Everything in Free, plus:
-            </p>
-            <ul className="mt-3 flex-1 space-y-3">
-              {proFeatures.map((feature) => (
-                <li
-                  key={feature}
-                  className="flex items-start gap-2.5 text-sm text-gray-200"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-neon-green" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
+            <PlanFeatureList plan="pro" />
             <div className="mt-8">
               <span
                 aria-disabled="true"
@@ -265,5 +242,47 @@ export default function Pricing({ embedded = false }: PricingProps) {
         </ul>
       </div>
     </section>
+  );
+}
+
+function PlanFeatureList({ plan }: { plan: "free" | "pro" }) {
+  const checkColor = plan === "pro" ? "text-neon-green" : "text-neon-blue";
+  return (
+    <ul className="mt-6 flex-1 space-y-3">
+      {planFeatures.map((feature: PlanFeature) => {
+        const included = feature[plan];
+        const note = plan === "free" ? feature.freeNote : undefined;
+        return (
+          <li
+            key={feature.label}
+            className={`flex items-start gap-2.5 text-sm ${
+              included
+                ? plan === "pro"
+                  ? "text-gray-200"
+                  : "text-gray-300"
+                : "text-gray-500"
+            }`}
+          >
+            {included ? (
+              <Check
+                className={`mt-0.5 h-4 w-4 shrink-0 ${checkColor}`}
+                aria-hidden
+              />
+            ) : (
+              <X className="mt-0.5 h-4 w-4 shrink-0 text-gray-600" aria-hidden />
+            )}
+            <span>
+              <span className="sr-only">
+                {included ? "Included: " : "Not included: "}
+              </span>
+              {feature.label}
+              {note ? (
+                <span className="mt-0.5 block text-xs text-gray-500">{note}</span>
+              ) : null}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
