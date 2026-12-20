@@ -28,7 +28,7 @@ const faqs: { id?: string; q: string; a: string }[] = [
   },
   {
     q: "What happens to my Scan photos?",
-    a: "Your photo is sent to Google's AI for the analysis and isn't stored on our servers. Scan is for adults (18+) only.",
+    a: "They go over an encrypted connection to our AI provider for the analysis and aren't stored on our servers. See the Privacy Policy for details. Scan is for adults (18+) only.",
   },
   {
     q: "What should I wear for Scan?",
