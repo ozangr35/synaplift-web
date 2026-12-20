@@ -7,12 +7,12 @@ export const assets = {
     appIconSquare: "/assets/branding/app-icon-square.png",
   },
   screenshots: {
-    heroHome: "/assets/screenshots/hero-home.png",
-    featureCoach: "/assets/screenshots/feature-coach.png",
-    featureScan: "/assets/screenshots/feature-scan.png",
-    featureProgress: "/assets/screenshots/feature-progress.png",
-    flowWorkout: "/assets/screenshots/flow-workout.png",
-    flowCalendar: "/assets/screenshots/flow-calendar.png",
+    heroHome: "/assets/screenshots/hero-home.png?v=20261221",
+    featureCoach: "/assets/screenshots/feature-coach.png?v=20261221",
+    featureScan: "/assets/screenshots/feature-scan.png?v=20261221",
+    featureProgress: "/assets/screenshots/feature-progress.png?v=20261221",
+    flowWorkout: "/assets/screenshots/flow-workout.png?v=20261221",
+    flowCalendar: "/assets/screenshots/flow-calendar.png?v=20261221",
   },
   badges: {
     appStore: "/assets/badges/app-store.svg",
