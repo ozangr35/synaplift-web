@@ -20,7 +20,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" lastUpdated="24 December 2026">
       <LegalSection title="1. Who we are">
         <p>
           <strong className="text-white">{companyName}</strong> (&quot;we&quot;, &quot;us&quot;)
@@ -60,6 +60,16 @@ export default function PrivacyPage() {
           <strong className="text-white">explicit consent</strong>, which you
           provide by creating an account, entering profile data, and using AI
           features after reading in-app disclosures.
+        </p>
+        <p>
+          <strong className="text-white">Apple Health (optional, iPhone):</strong>{" "}
+          if you turn on Settings → Apple Health, SynapLift writes each finished
+          workout to Apple Health as strength training, with its start and end
+          time. SynapLift does not read any data from Apple Health. Nothing from
+          Apple Health is sent to our servers, to Google&apos;s AI, or to any other
+          third party, and it is never used for advertising or marketing. You can
+          turn this off in the app at any time, or remove SynapLift&apos;s access
+          in the Health app.
         </p>
       </LegalSection>
 

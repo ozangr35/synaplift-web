@@ -6,10 +6,12 @@ import type { ReactNode } from "react";
 export function LegalPage({
   eyebrow,
   title,
+  lastUpdated = "18 November 2026",
   children,
 }: {
   eyebrow: string;
   title: string;
+  lastUpdated?: string;
   children: ReactNode;
 }) {
   return (
@@ -22,7 +24,7 @@ export function LegalPage({
         <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-4 text-sm text-gray-500">Last updated: 18 November 2026</p>
+        <p className="mt-4 text-sm text-gray-500">Last updated: {lastUpdated}</p>
         <div className="mt-10 space-y-8 text-sm leading-relaxed text-gray-400">
           {children}
         </div>
