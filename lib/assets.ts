@@ -14,6 +14,10 @@ export const assets = {
     flowWorkout: "/assets/screenshots/flow-workout.png?v=20261221",
     flowCalendar: "/assets/screenshots/flow-calendar.png?v=20261221",
   },
+  video: {
+    promo: "/assets/video/synaplift-promo.mp4?v=20261224",
+    promoPoster: "/assets/video/synaplift-promo-poster.jpg?v=20261224",
+  },
   badges: {
     appStore: "/assets/badges/app-store.svg",
   },
