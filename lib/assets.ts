@@ -17,6 +17,9 @@ export const assets = {
   video: {
     promo: "/assets/video/synaplift-promo.mp4?v=20261224",
     promoPoster: "/assets/video/synaplift-promo-poster.jpg?v=20261224",
+    promoPortrait: "/assets/video/synaplift-promo-portrait.mp4?v=20261224",
+    promoPortraitPoster:
+      "/assets/video/synaplift-promo-portrait-poster.jpg?v=20261224",
   },
   badges: {
     appStore: "/assets/badges/app-store.svg",

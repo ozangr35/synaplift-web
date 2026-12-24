@@ -5,11 +5,23 @@ import { useEffect, useRef, useState } from "react";
 import { assets } from "@/lib/assets";
 import { motionInView } from "@/lib/motion";
 
+const label =
+  "SynapLift app tour: logging a set, the 1RM chart, templates, AI Coach, Scan AI and the five themes";
+
 /**
- * A 34-second, silent tour of the app. It plays on a loop while on screen.
- * With "reduce motion" on, it waits for the play button instead.
+ * Plays muted on a loop while on screen and pauses off screen. Nothing loads
+ * until it scrolls into view, so the copy hidden by CSS (wide or tall) costs
+ * no data. With "reduce motion" on, it waits for the play button instead.
  */
-export default function PromoVideo() {
+function TourVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster: string;
+  className: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -20,7 +32,6 @@ export default function PromoVideo() {
     setReduceMotion(query.matches);
     if (query.matches) return;
 
-    // Play only while visible, to save battery and data off screen.
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -35,6 +46,23 @@ export default function PromoVideo() {
     return () => observer.disconnect();
   }, []);
 
+  return (
+    <video
+      ref={ref}
+      className={className}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      controls={reduceMotion}
+      aria-label={label}
+    />
+  );
+}
+
+export default function PromoVideo() {
   return (
     <section className="py-12 sm:py-16" aria-labelledby="promo-video-title">
       <div className="section-shell">
@@ -52,19 +80,18 @@ export default function PromoVideo() {
         </motion.div>
         <motion.div
           {...motionInView.panel}
-          className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-carbon-50 shadow-glass sm:rounded-3xl"
+          className="relative mx-auto max-w-md overflow-hidden rounded-2xl border border-white/10 bg-carbon-50 shadow-glass sm:max-w-5xl sm:rounded-3xl"
         >
-          <video
-            ref={ref}
-            className="block aspect-video w-full"
+          {/* Phones get the 4:5 cut, where the words stay readable. */}
+          <TourVideo
+            src={assets.video.promoPortrait}
+            poster={assets.video.promoPortraitPoster}
+            className="block aspect-[4/5] w-full sm:hidden"
+          />
+          <TourVideo
             src={assets.video.promo}
             poster={assets.video.promoPoster}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            controls={reduceMotion}
-            aria-label="SynapLift app tour: logging a set, the 1RM chart, templates, AI Coach, Scan AI and the five themes"
+            className="hidden aspect-video w-full sm:block"
           />
         </motion.div>
       </div>
