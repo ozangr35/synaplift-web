@@ -12,7 +12,7 @@ export const assets = {
     featureScan: "/assets/screenshots/feature-scan.png?v=20261221",
     featureProgress: "/assets/screenshots/feature-progress.png?v=20261221",
     flowWorkout: "/assets/screenshots/flow-workout.png?v=20261221",
-    flowCalendar: "/assets/screenshots/flow-calendar.png?v=20261221",
+    flowHistory: "/assets/screenshots/flow-history.png?v=20261225",
   },
   video: {
     promo: "/assets/video/synaplift-promo.mp4?v=20261224",
