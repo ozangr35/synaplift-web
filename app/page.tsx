@@ -1,6 +1,7 @@
 import FeaturesBento from "@/components/FeaturesBento";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import MoreFeatures from "@/components/MoreFeatures";
 import Navbar from "@/components/Navbar";
 import Pricing from "@/components/Pricing";
 import PromoVideo from "@/components/PromoVideo";
@@ -15,6 +16,7 @@ export default function Home() {
       <PromoVideo />
       <SocialProof />
       <FeaturesBento embedded />
+      <MoreFeatures />
       <Pricing embedded />
       <section className="border-t border-white/8 py-12 sm:py-16">
         <div className="section-shell flex flex-col items-center gap-6 text-center">
