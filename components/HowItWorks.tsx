@@ -18,8 +18,8 @@ const flowScreens = [
     label: "Track PRs",
   },
   {
-    src: assets.screenshots.flowCalendar,
-    alt: "SynapLift workout calendar and history",
+    src: assets.screenshots.flowHistory,
+    alt: "Barbell bench press history in SynapLift: records and the last six sessions",
     label: "Review history",
   },
 ];
