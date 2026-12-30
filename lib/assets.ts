@@ -2,15 +2,14 @@
  * Cache-busting versions. After replacing files in public/assets/screenshots,
  * bump SCREENSHOT_VERSION here and run `npm run og`. Nothing else to change.
  */
-const SCREENSHOT_VERSION = "20261230d";
-const VIDEO_VERSION = "20261224";
+const SCREENSHOT_VERSION = "20261230e";
+const VIDEO_VERSION = "20261230";
 
 /** Public static asset paths (served from /public/assets). */
 export const assets = {
   branding: {
     appIcon: "/assets/branding/synaplift-app-icon.png",
     wordmark: "/assets/branding/synaplift-logo-wordmark.png",
-    icon1024: "/assets/branding/icon-1024.png",
     appIconSquare: "/assets/branding/app-icon-square.png",
   },
   /** Share card, made from feature-coach.png by `npm run og`. */

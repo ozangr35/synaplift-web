@@ -6,7 +6,7 @@ import { assets } from "@/lib/assets";
 import { motionInView } from "@/lib/motion";
 
 const label =
-  "SynapLift app tour: logging a set, the 1RM chart, templates, AI Coach, Scan AI and the five themes";
+  "SynapLift app tour: logging a set, the 3D form guide, the 1RM chart, AI Coach, Scan AI, templates and the five themes";
 
 /**
  * Plays muted on a loop while on screen and pauses off screen. Nothing loads

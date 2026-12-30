@@ -25,7 +25,7 @@ const appJsonLd = {
   name: "SynapLift",
   description: siteDescription,
   url: `${siteUrl}/`,
-  image: `${siteUrl}${assets.branding.icon1024}`,
+  image: `${siteUrl}${assets.branding.appIconSquare}`,
   applicationCategory: "HealthApplication",
   operatingSystem: "iOS",
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
