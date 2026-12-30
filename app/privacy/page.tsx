@@ -91,7 +91,7 @@ export default function PrivacyPage() {
         </p>
         <LegalList
           items={[
-            "Google's AI: AI Coach and Scan AI send your messages, recent chat and photos through our servers to Google's AI, processed in the United States and possibly other countries where Google operates, to write a reply. To personalize replies we also send your goals, experience level, training days and your last 7 workouts, and, if you gave health consent, your age, height, weight and gender. We do not send your name, email or device ID.",
+            "Google's AI: AI Coach and Scan AI send your messages, recent chat and photos through our servers to Google's AI, processed in the United States and possibly other countries where Google operates, to write a reply. To personalize replies we also send your goals, experience level, training days and a summary of your last 30 workouts, and, if you gave health consent, your age, height, weight and gender. We do not send your name, email or device ID.",
             "How long Google keeps it: Google may keep what is sent and the replies for a limited time (55 days under its current policy), only to detect and prevent abuse and to meet legal requirements.",
             "No biometric identification: SynapLift does not use your photos for facial recognition, biometric identity verification, or permanent user tracking.",
             "Data retention & protection: We do not store your photos or Scan AI results on our servers. Photos you send in Coach stay on your phone until you clear the chat. They are not sold or used for advertising.",

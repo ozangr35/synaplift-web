@@ -2,7 +2,7 @@
  * Cache-busting versions. After replacing files in public/assets/screenshots,
  * bump SCREENSHOT_VERSION here and run `npm run og`. Nothing else to change.
  */
-const SCREENSHOT_VERSION = "20261230c";
+const SCREENSHOT_VERSION = "20261230d";
 const VIDEO_VERSION = "20261224";
 
 /** Public static asset paths (served from /public/assets). */
