@@ -16,7 +16,7 @@ const faqs: { id?: string; q: string; a: string }[] = [
   },
   {
     q: "What does Pro add?",
-    a: "Unlimited AI Coach, with Scan AI included.",
+    a: "Full AI Coach access and Scan AI. Fair-use limits apply.",
   },
   {
     q: "How does Coach know my training?",

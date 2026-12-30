@@ -7,16 +7,18 @@ import {
 } from "@/components/LegalPage";
 import Link from "next/link";
 import { kvkLegalFooter, supportEmail } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service | SynapLift",
   description:
     "Terms of Service and medical disclaimer for the SynapLift fitness app.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Terms of Service">
+    <LegalPage eyebrow="Legal" title="Terms of Service" lastUpdated="30 December 2026">
       <MedicalDisclaimerBox>
         <p className="font-black text-white">
           IMPORTANT MEDICAL DISCLAIMER AND LIABILITY WAIVER
@@ -120,7 +122,7 @@ export default function TermsPage() {
           items={[
             "AI features send your prompts and optional images over encrypted connections to Google's AI via Google Cloud, as described in the Privacy Policy.",
             "You must grant explicit in-app consent before data is shared with third-party AI.",
-            "The first time you open Scan AI, you confirm on the Scan AI consent screen that you are 18 or older. Scan AI does not guess age from photos. Use one adult per photo.",
+            "The first time you open Scan AI, you confirm on the Scan AI consent screen that you are 18 or older. Scan AI may refuse a photo of someone who appears to be under 18. Use one adult per photo.",
             "Do not upload content that is illegal, offensive, non-consensual, or unrelated to fitness.",
             "Scan AI is for physique and training feedback only, not medical diagnosis.",
             "We may rate-limit or restrict AI usage on free plans.",

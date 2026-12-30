@@ -49,6 +49,8 @@ export default function Pricing({ embedded = false }: PricingProps) {
     storeCurrency(next);
   };
 
+  const Heading = embedded ? "h2" : "h1";
+
   return (
     <section
       id="pricing"
@@ -68,15 +70,15 @@ export default function Pricing({ embedded = false }: PricingProps) {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-neon-blue">
             Pricing
           </p>
-          <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
+          <Heading className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
             Train free.{" "}
             <span className="text-gradient-neon">Go Pro for AI.</span>
-          </h2>
+          </Heading>
           <p className="mx-auto mt-4 max-w-2xl text-gray-400">
             Workout logging, templates and history are free, with 1 lifetime AI
             Coach message. SynapLift Pro is {monthlyLabel} per month or{" "}
-            {yearlyLabel} per year, and unlocks Unlimited AI Coach, with Scan AI
-            included.
+            {yearlyLabel} per year, and unlocks full AI Coach access and Scan
+            AI (fair-use limits apply).
           </p>
         </motion.div>
 
@@ -201,8 +203,8 @@ export default function Pricing({ embedded = false }: PricingProps) {
           </div>
           {[
             ["Workout logging & templates", true, true],
-            ["Rest timers & PR charts", true, true],
-            ["AI Coach messages", "1 lifetime", "Unlimited"],
+            ["Rest timers & 1RM charts", true, true],
+            ["AI Coach messages", "1 lifetime", "Fair use"],
             ["Scan AI physique analysis", false, true],
             ["Coach uses your lift history", true, true],
           ].map(([label, freeVal, proVal]) => (
@@ -251,6 +253,7 @@ function PlanFeatureList({ plan }: { plan: "free" | "pro" }) {
     <ul className="mt-6 flex-1 space-y-3">
       {planFeatures.map((feature: PlanFeature) => {
         const included = feature[plan];
+        const label = (plan === "pro" && feature.proLabel) || feature.label;
         const note = plan === "free" ? feature.freeNote : undefined;
         return (
           <li
@@ -275,7 +278,7 @@ function PlanFeatureList({ plan }: { plan: "free" | "pro" }) {
               <span className="sr-only">
                 {included ? "Included: " : "Not included: "}
               </span>
-              {feature.label}
+              {label}
               {note ? (
                 <span className="mt-0.5 block text-xs text-gray-500">{note}</span>
               ) : null}

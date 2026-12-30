@@ -2,11 +2,13 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About | SynapLift",
   description: "About SynapLift: AI-powered strength training for serious lifters.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -30,8 +32,8 @@ export default function AboutPage() {
           <p>
             Log sets and 1RM trends, build templates, run rest timers, and chat
             with your coach about workouts, recovery, macros, and equipment.
-            Free includes 1 lifetime AI Coach message. SynapLift Pro unlocks
-            Unlimited AI Coach, with Scan AI included.
+            Free includes 1 lifetime AI Coach message. SynapLift Pro gives
+            you full AI Coach access and Scan AI (fair-use limits apply).
           </p>
           <p>
             We&apos;re <strong className="text-white">BootSurf</strong>, based in
@@ -56,19 +58,20 @@ export default function AboutPage() {
           </a>
         </div>
 
-        <Link
-          href="/contact"
-          className="mt-6 inline-block text-sm font-semibold text-neon-green hover:underline"
-        >
-          More contact options →
-        </Link>
-
-        <Link
-          href="/"
-          className="mt-6 inline-block text-sm font-semibold text-neon-blue hover:underline"
-        >
-          ← Back to home
-        </Link>
+        <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:gap-8">
+          <Link
+            href="/contact"
+            className="text-sm font-semibold text-neon-green hover:underline"
+          >
+            More contact options →
+          </Link>
+          <Link
+            href="/"
+            className="text-sm font-semibold text-neon-blue hover:underline"
+          >
+            ← Back to home
+          </Link>
+        </div>
       </article>
       <Footer />
     </main>

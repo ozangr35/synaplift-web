@@ -20,7 +20,7 @@ const features = [
     id: "coach",
     title: "Smart AI Coach",
     description:
-      "Chat with an AI coach that reads your logged lifts, PRs, and volume. Ask how healthy a meal is or attach a food photo for quick feedback. Free includes 1 lifetime message; SynapLift Pro unlocks Unlimited AI Coach.",
+      "Chat with an AI coach that reads your logged lifts, PRs, and volume. Ask how healthy a meal is or attach a food photo for quick feedback. Free includes 1 lifetime message; SynapLift Pro gives you full AI Coach access (fair-use limits apply).",
     icon: Bot,
     accent: "blue" as const,
     bullets: [
@@ -46,12 +46,12 @@ const features = [
     id: "tracking",
     title: "Progress tracking",
     description:
-      "Rest timers, volume analytics, and 1RM charts so every session compounds into measurable progress.",
+      "Rest timers, volume totals, and 1RM charts so every session compounds into measurable progress.",
     icon: BarChart3,
     accent: "blue" as const,
     bullets: [
       { icon: Timer, text: "Built-in rest timers" },
-      { icon: TrendingUp, text: "1RM & volume charts" },
+      { icon: TrendingUp, text: "1RM charts" },
     ],
     screenshot: assets.screenshots.featureProgress,
     screenshotAlt: "SynapLift one-rep max progress chart",
@@ -76,6 +76,8 @@ const accentStyles = {
 };
 
 export default function FeaturesBento({ embedded = false }: { embedded?: boolean }) {
+  const Heading = embedded ? "h2" : "h1";
+
   return (
     <section
       id="features"
@@ -93,10 +95,10 @@ export default function FeaturesBento({ embedded = false }: { embedded?: boolean
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-neon-green">
             Features
           </p>
-          <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+          <Heading className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
             Everything you need to{" "}
             <span className="text-gradient-neon">train smarter</span>
-          </h2>
+          </Heading>
           <p className="mx-auto mt-4 max-w-2xl text-gray-400">
             Logging, progress charts and an AI Coach that knows your training, in one
             app.

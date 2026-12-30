@@ -7,12 +7,14 @@ import {
   kvkDisplay,
   supportEmail,
 } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Contact | SynapLift",
   description:
     "App Store support and contact for SynapLift: email, feedback, and partnerships.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

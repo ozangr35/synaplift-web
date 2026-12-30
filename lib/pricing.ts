@@ -29,7 +29,7 @@ export const pricingPlans = {
   pro: {
     id: "pro",
     name: "SynapLift Pro",
-    tagline: "Unlimited AI Coach · Scan AI included",
+    tagline: "AI Coach and Scan AI · fair-use limits apply",
     cta: "Get SynapLift Pro",
     highlighted: true,
   },
@@ -60,20 +60,23 @@ export type PlanFeature = {
   pro: boolean;
   /** Short note shown under the label on the Free card. */
   freeNote?: string;
+  /** Replaces the label on the Pro card. */
+  proLabel?: string;
 };
 
 /** One list for both plan cards, so each card shows every row with ✓ or ✗. */
 export const planFeatures: readonly PlanFeature[] = [
   { label: "Unlimited workout logging", free: true, pro: true },
   { label: "Custom templates & rest timers", free: true, pro: true },
-  { label: "PR & volume tracking", free: true, pro: true },
-  { label: "Progress analytics and charts", free: true, pro: true },
+  { label: "PR detection & volume totals", free: true, pro: true },
+  { label: "1RM and body weight charts", free: true, pro: true },
   { label: "Coach reads your lift history", free: true, pro: true },
   {
-    label: "Unlimited AI Coach",
+    label: "Full AI Coach access",
     free: false,
     pro: true,
     freeNote: "1 lifetime message included",
+    proLabel: "Full AI Coach access (fair use)",
   },
   { label: "Scan AI physique analysis", free: false, pro: true },
 ];

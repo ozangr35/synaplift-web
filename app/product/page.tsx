@@ -2,12 +2,14 @@ import Footer from "@/components/Footer";
 import HowItWorks from "@/components/HowItWorks";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Product | SynapLift",
   description:
     "How SynapLift works: templates, workout logging, progress tracking, and AI coaching in one strength training app.",
-};
+  path: "/product",
+});
 
 export default function ProductPage() {
   return (

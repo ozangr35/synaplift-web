@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { assets } from "@/lib/assets";
-import { siteUrl } from "@/lib/site";
+import { siteDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,9 +18,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "SynapLift | Strength Training, Elevated",
-  description:
-    "Built for serious lifters. Log workouts, track PRs, and get AI coaching grounded in your real training.",
+  title: "SynapLift",
+  description: siteDescription,
   keywords: [
     "fitness",
     "strength training",
@@ -38,15 +37,6 @@ export const metadata: Metadata = {
   icons: {
     icon: assets.branding.appIcon,
     apple: assets.branding.appIcon,
-  },
-  openGraph: {
-    title: "SynapLift | Strength Training, Elevated",
-    description:
-      "Built for serious lifters. Log workouts, track PRs, and get AI coaching grounded in your real training.",
-    type: "website",
-    locale: "en_US",
-    siteName: "SynapLift",
-    url: siteUrl,
   },
   robots: {
     index: true,

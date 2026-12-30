@@ -39,7 +39,7 @@ const steps = [
     step: "02",
     title: "Log your workout",
     description:
-      "Log every set with rest timers, quick entry, and live volume tracking while you train.",
+      "Log every set with rest timers, quick entry, and a volume total when you finish.",
     icon: Flame,
     color: "text-neon-green",
     bg: "bg-neon-green/15",
@@ -57,7 +57,14 @@ const steps = [
   },
 ];
 
-export default function HowItWorks() {
+type HowItWorksProps = {
+  /** Use "h1" when this section is the whole page. */
+  headingLevel?: "h1" | "h2";
+};
+
+export default function HowItWorks({ headingLevel = "h2" }: HowItWorksProps) {
+  const Heading = headingLevel;
+
   return (
     <section id="how-it-works" className="relative py-20 sm:py-28">
       <div
@@ -73,10 +80,10 @@ export default function HowItWorks() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-neon-blue">
             How it works
           </p>
-          <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+          <Heading className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
             From plan to progress in{" "}
             <span className="text-gradient-neon">three steps</span>
-          </h2>
+          </Heading>
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-3 md:gap-8">

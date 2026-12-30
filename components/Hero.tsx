@@ -7,6 +7,7 @@ import PhoneMockup from "@/components/PhoneMockup";
 import { StoreBadgeRow } from "@/components/StoreBadge";
 import { assets } from "@/lib/assets";
 import { heroFadeUp } from "@/lib/motion";
+import { launchMailto } from "@/lib/site";
 
 const fadeUp = heroFadeUp;
 
@@ -37,7 +38,7 @@ export default function Hero() {
               className="mb-5 inline-flex items-center gap-2 rounded-full border border-neon-blue/25 bg-neon-blue/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-neon-blue sm:mb-6"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              Built for serious lifters
+              A coach that knows your lifts
             </motion.div>
 
             <motion.h1
@@ -72,7 +73,7 @@ export default function Hero() {
             >
               <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
                 <Link
-                  href="/how-it-works"
+                  href="/product"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neon-blue to-neon-green px-6 text-sm font-bold text-carbon shadow-neon transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue"
                 >
                   See how it works
@@ -95,6 +96,15 @@ export default function Hero() {
                   When will it launch?
                 </Link>
               </div>
+              <p className="text-sm text-gray-400">
+                Want to know when it&apos;s live?{" "}
+                <a
+                  href={launchMailto}
+                  className="font-semibold text-neon-blue hover:underline"
+                >
+                  Email us
+                </a>
+              </p>
             </motion.div>
 
             <motion.p
@@ -104,7 +114,7 @@ export default function Hero() {
               variants={fadeUp}
               className="mt-5 text-xs text-gray-500 sm:mt-6"
             >
-              Free to start · Pro: Unlimited AI Coach · Scan AI included
+              Free to start · Pro: AI Coach and Scan AI, fair-use limits apply
             </motion.p>
           </div>
 

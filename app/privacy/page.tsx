@@ -11,16 +11,18 @@ import {
   kvkNumber,
   supportEmail,
 } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy | SynapLift",
   description:
     "How SynapLift collects, uses, and protects your data, including AI Coach and Scan AI.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" lastUpdated="24 December 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" lastUpdated="30 December 2026">
       <LegalSection title="1. Who we are">
         <p>
           <strong className="text-white">{companyName}</strong> (&quot;we&quot;, &quot;us&quot;)
@@ -47,19 +49,25 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Account data: email address (when provided by Apple or Google sign-in), display name, and sign-in identifiers. Sign-in is required before you can use the app (there is no guest mode), via Sign in with Apple or Google. SynapLift Pro is tied to your account.",
-            "Profile & fitness data: age, weight, height, goals, experience level, training preferences, and workout history (exercises, sets, reps, volume, personal records).",
-            "AI Coach data: text messages you send to the coach and optional photos you attach in chat.",
+            "Training data: goals, experience level, training preferences, and workout history (exercises, sets, reps, volume, personal records).",
+            "Body profile (optional): age, gender, height and latest body weight. These are stored in your account only if you consent to health data processing. You can skip gender, height and weight and use the app without them. We ask your age to confirm you are 18 or older; this step is required.",
+            "Kept on your phone only: your body measurements and your body-weight history.",
+            "AI Coach data: text messages you send to the coach and optional photos you attach in chat. Your Coach chat history is stored on your phone, not on our servers.",
             "Subscription status: whether you have SynapLift Pro (billing is handled by Apple; we do not store your payment card details).",
-            "Technical data: app version, device type, and security signals to protect our services.",
+            "Technical data: app version and device type; your device's vendor identifier (IDFV) and IP address, which our subscription partner receives; app attestation checks that confirm requests come from the genuine SynapLift app; and usage and rate-limit records linked to your account, used to apply fair use and protect our services.",
           ]}
         />
         <p>
           Health and fitness-related data may qualify as{" "}
           <strong className="text-white">special category data</strong> under
-          GDPR Article 9. We process it only with your{" "}
-          <strong className="text-white">explicit consent</strong>, which you
-          provide by creating an account, entering profile data, and using AI
-          features after reading in-app disclosures.
+          GDPR Article 9. We process your body profile only with your{" "}
+          <strong className="text-white">explicit consent</strong>, which is
+          optional and separate from creating an account. AI features ask for
+          their own consent before any data is sent. You can withdraw health
+          consent in{" "}
+          <strong className="text-white">Settings → Health data</strong>: your
+          age, height, weight and gender are then deleted from our servers, and
+          your workouts stay.
         </p>
         <p>
           <strong className="text-white">Apple Health (optional, iPhone):</strong>{" "}
@@ -83,11 +91,12 @@ export default function PrivacyPage() {
         </p>
         <LegalList
           items={[
-            "Image processing: When you upload a physique or workout photo, the image is sent over encrypted connections to Google's AI (via Google Cloud) solely for real-time coaching or visual analysis.",
+            "Google's AI: AI Coach and Scan AI send your messages, recent chat and photos through our servers to Google's AI, processed in the United States, to write a reply. To personalize replies we also send your goals, experience level, training days and your last 5 workouts, and, if you gave health consent, your age, height, weight and gender. We do not send your name, email or device ID.",
+            "How long Google keeps it: Google may keep what is sent and the replies for a limited time (55 days under its current policy), only to detect and prevent abuse and to meet legal requirements.",
             "No biometric identification: SynapLift does not use your photos for facial recognition, biometric identity verification, or permanent user tracking.",
-            "Data retention & protection: Uploaded images are analyzed to generate your response and are not stored permanently on public-facing servers for advertising purposes. They are not sold to data brokers or used for targeted advertising.",
+            "Data retention & protection: We do not store your photos or Scan AI results on our servers. Photos you send in Coach stay on your phone until you clear the chat. They are not sold or used for advertising.",
             "User control: You can revoke camera or photo-library permissions at any time in your iPhone Settings. Without permission, you can still use text-based coaching where available.",
-            "Age confirmation: The first time you open Scan AI, you confirm on the Scan AI consent screen that you are 18 or older. SynapLift does not guess age from photos. Use one adult per photo.",
+            "Age confirmation: Before your first scan you confirm \"I am 18 or older and this is a photo of me.\" Scan may refuse a photo of someone who appears to be under 18. Use one adult per photo.",
           ]}
         />
         <p>
@@ -104,7 +113,7 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Contract: to provide workout logging, sync your data, and operate your account.",
-            "Explicit consent: for health/fitness profile data, AI Coach, and Scan AI image analysis.",
+            "Explicit consent: for your body profile (optional), and for AI Coach and Scan AI.",
             "Legitimate interests: security, fraud prevention, and improving app stability (balanced against your rights).",
             "Legal obligation: where we must retain limited records (e.g. tax-related billing metadata from platforms).",
           ]}
@@ -115,8 +124,8 @@ export default function PrivacyPage() {
         <p>We do not sell your personal data. We use trusted processors:</p>
         <LegalList
           items={[
-            "Google: secure sign-in, cloud storage, Google Cloud, and Google's AI for text/vision analysis (processing may occur in the EU or US per Google’s terms).",
-            "Our subscription partner: confirms whether you have SynapLift Pro (Apple handles payment).",
+            "Google: sign-in, database and server functions (Google Cloud), and Google's AI for AI Coach and Scan AI (processing may occur in the EU or US; AI processing is in the United States).",
+            "Our subscription partner: manages subscriptions. It receives your account ID and purchase history to confirm whether you have SynapLift Pro (Apple handles payment).",
             "The Apple App Store: in-app purchases and subscriptions (we do not receive your full card details).",
           ]}
         />
@@ -130,8 +139,8 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Account & workout data: kept while your account is active. You may delete your account in Settings.",
-            "After account deletion: personal data is removed from active systems within a reasonable period; backups may persist for up to 90 days before automatic purge.",
-            "AI images: processed for the request; not retained for marketing or resale.",
+            "After account deletion: personal data is removed from active systems within a reasonable period; copies in Google's systems, including backups, are deleted within 180 days.",
+            "AI photos: not stored on our servers. Google may keep them for a limited time, only to detect and prevent abuse and to meet legal requirements. Coach photos stay on your phone until you clear the chat.",
             "Support emails: up to 24 months unless a longer period is required by law.",
           ]}
         />
@@ -143,7 +152,7 @@ export default function PrivacyPage() {
           items={[
             "Access, correct, or delete your personal data.",
             "Restrict or object to certain processing.",
-            "Withdraw consent for AI or health data (this may limit features).",
+            "Withdraw consent at any time: health data in Settings → Health data, AI features in Settings → Privacy & AI (Coach and Scan then stay off until you allow them again).",
             "Request data portability where applicable.",
             "Lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) at autoriteitpersoonsgegevens.nl.",
           ]}
@@ -167,7 +176,7 @@ export default function PrivacyPage() {
           account does <em>not</em> cancel an active SynapLift Pro subscription
           billed through the Apple App Store. Cancel subscriptions in{" "}
           <strong className="text-white">
-            iOS Settings → Apple ID → Subscriptions
+            iOS Settings → your name → Subscriptions
           </strong>.
         </p>
       </LegalSection>

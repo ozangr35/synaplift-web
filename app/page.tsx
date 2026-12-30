@@ -6,11 +6,39 @@ import Navbar from "@/components/Navbar";
 import Pricing from "@/components/Pricing";
 import PromoVideo from "@/components/PromoVideo";
 import SocialProof from "@/components/SocialProof";
+import { assets } from "@/lib/assets";
+import { companyName } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
+import { siteDescription, siteUrl } from "@/lib/site";
 import Link from "next/link";
+
+export const metadata = pageMetadata({
+  title: "SynapLift: Gym Workout Tracker with AI Coach for iPhone",
+  description: siteDescription,
+  path: "/",
+});
+
+/** Facts only: no rating or review data until real ones exist. */
+const appJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "SynapLift",
+  description: siteDescription,
+  url: `${siteUrl}/`,
+  image: `${siteUrl}${assets.branding.icon1024}`,
+  applicationCategory: "HealthApplication",
+  operatingSystem: "iOS",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  publisher: { "@type": "Organization", name: companyName, url: `${siteUrl}/` },
+};
 
 export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }}
+      />
       <Navbar />
       <Hero />
       <PromoVideo />

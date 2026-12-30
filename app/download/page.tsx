@@ -3,13 +3,15 @@ import Navbar from "@/components/Navbar";
 import { StoreBadgeRow } from "@/components/StoreBadge";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { supportEmail } from "@/lib/legal";
+import { launchMailto, supportEmail } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Download | SynapLift",
   description:
     "SynapLift is coming soon on the Apple App Store. No public store listing yet.",
-};
+  path: "/download",
+});
 
 export default function DownloadPage() {
   return (
@@ -47,17 +49,18 @@ export default function DownloadPage() {
         </div>
 
         <a
-          href={`mailto:${supportEmail}`}
+          href={launchMailto}
           className="mt-8 flex items-start gap-4 rounded-2xl border border-white/8 bg-carbon-50 p-6 transition hover:border-neon-blue/30"
         >
           <Mail className="mt-0.5 h-5 w-5 shrink-0 text-neon-blue" />
           <div>
-            <p className="font-bold text-white">Questions about launch?</p>
-            <p className="mt-1 text-sm text-neon-blue">{supportEmail}</p>
-            <p className="mt-2 text-sm text-gray-500">
-              Email us for launch updates. There is no public waitlist or
-              beta yet.
+            <p className="font-bold text-white">
+              Want to know when it&apos;s live?
             </p>
+            <p className="mt-1 text-sm text-gray-400">
+              Email us and we&apos;ll tell you on launch day.
+            </p>
+            <p className="mt-2 text-sm text-neon-blue">{supportEmail}</p>
           </div>
         </a>
 
