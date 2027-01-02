@@ -6,6 +6,7 @@ const footerLinks = [
   { href: "/about", label: "About" },
   { href: "/product", label: "Product" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/support", label: "Support" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Service" },
@@ -45,7 +46,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/8 pt-8 text-center text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <p>© 2026 {companyLegalLine.split(" · ")[0]}</p>
+          <p>© {new Date().getFullYear()} {companyLegalLine.split(" · ")[0]}</p>
           <p className="sm:text-right">{kvkDisplay}</p>
         </div>
       </div>
