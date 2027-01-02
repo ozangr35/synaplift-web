@@ -5,10 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Only the deploy job may publish to Pages. The build job runs npm ci and
+# third-party build code, so it gets read access only.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -24,7 +24,12 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci
+      - run: npx tsc --noEmit
       - run: npm run build
+      # Same gates as CI, so a build that fails them is never published.
+      - run: bash scripts/check-secrets.sh
+      - run: bash scripts/check-stack-names.sh
+      - run: bash scripts/check-prices.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
@@ -32,6 +37,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
